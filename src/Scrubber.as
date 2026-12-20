@@ -1,3 +1,6 @@
+[Setting category="Scrubber Size / Pos" name="Show"]
+bool S_Scrubber = true;
+
 [Setting category="Scrubber Size / Pos" name="Show when UI off"]
 bool S_ScrubberWhenUIOff = true;
 
@@ -156,6 +159,7 @@ bool showAdvanced = false;
 uint lastDraw_StartTime = 0;
 
 void DrawScrubber() {
+    if (!S_Scrubber) return;
     // check visibility before branching for GPS scrubbing
     if (!S_ScrubberWhenOverlayOff && !UI::IsOverlayShown()) return;
     if (!S_ScrubberWhenUIOff && !UI::IsGameUIVisible()) return;
