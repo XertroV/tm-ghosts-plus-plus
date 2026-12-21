@@ -15,6 +15,18 @@ void SetupIntercepts() {
     // Dev::InterceptProc("CTrackMania", "BackToMainMenu", _BackToMainMenu_TM);
 }
 
+void ResetIntercepts() {
+    Dev::ResetInterceptProc("CSmArenaRulesMode", "Ghosts_SetStartTime");
+    Dev::ResetInterceptProc("CSmArenaRulesMode", "SpawnPlayer");
+    Dev::ResetInterceptProc("CSmArenaRulesMode", "RespawnPlayer");
+    Dev::ResetInterceptProc("CGameGhostMgrScript", "Ghost_Add");
+    Dev::ResetInterceptProc("CGameGhostMgrScript", "Ghost_AddWaypointSynced");
+    Dev::ResetInterceptProc("CGameGhostMgrScript", "Ghost_Remove");
+    Dev::ResetInterceptProc("CGameGhostMgrScript", "Ghost_RemoveAll");
+    Dev::ResetInterceptProc("CGamePlaygroundUIConfig", "Spectator_SetForcedTarget_Ghost");
+    Dev::ResetInterceptProc("CGameScriptHandlerPlaygroundInterface", "CloseInGameMenu");
+}
+
 bool g_BlockNextSpawnPlayer;
 uint lastSpawnTime;
 int lastGhostsStartOrSpawnTime;

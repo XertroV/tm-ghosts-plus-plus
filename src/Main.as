@@ -25,7 +25,6 @@ void Main() {
     Meta::StartWithRunContext(Meta::RunContext::BeforeScripts, Loop_BeforeScripts);
     startnew(MapCoro);
     startnew(ClearTaskCoro);
-    startnew(SetupIntercepts);
     startnew(InitGP);
     startnew(LoadFonts);
     startnew(OnUpdatedGpsScrubbingSetting);
@@ -134,6 +133,7 @@ void _OnEnabledOrStart() {
     MLHook::RegisterPlaygroundMLExecutionPointCallback(ML_PG_Callback);
     MLHook::RegisterMLHook(resetHook, "RaceMenuEvent_NextMap", true);
     MLHook::RegisterMLHook(resetHook, "RaceMenuEvent_Exit", true);
+    SetupIntercepts();
     SetCurrentGhostValues();
     if (IsSpectatingGhost())
         g_SaveGhostTab.StartWatchGhostsLoopLoop();
@@ -153,6 +153,7 @@ void Unload() {
         trace('unloading ghosts++ #3 done');
         EngineSounds::Unapply();
         CheckUnhookAllRegisteredHooks();
+        ResetIntercepts();
     }
 }
 void OnDestroyed() {
